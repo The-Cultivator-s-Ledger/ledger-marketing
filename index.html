@@ -1,0 +1,754 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="The Cultivator's Ledger brings together cultivation intelligence, practical engineering, and evidence-based education to help growers understand and improve their systems.">
+
+  <meta name="theme-color" content="#0F172A">
+
+  <title>The Cultivator's Ledger | Cultivation, Understood Through Data</title>
+
+  <style>
+    :root {
+      --background: #0F172A;
+      --surface: #111C19;
+      --panel: #1E293B;
+      --border: #334155;
+      --accent: #10B981;
+      --highlight: #34D399;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --mono: "SFMono-Regular", Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont,
+              "Segoe UI", sans-serif;
+      --width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--highlight);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(var(--width), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      color: var(--highlight);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 104px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
+    .section-heading h2 {
+      margin: 12px 0 16px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    /* Navigation */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navigation {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.98rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      color: var(--highlight);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--highlight);
+    }
+
+    .nav-cta,
+    .button-primary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 11px 18px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #052E24;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 150ms ease, transform 150ms ease;
+    }
+
+    .nav-cta:hover,
+    .button-primary:hover {
+      background: var(--highlight);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 120px 0 116px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%,
+          rgba(16, 185, 129, 0.12), transparent 58%);
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      margin: 22px 0;
+      font-size: clamp(2.8rem, 7vw, 5.3rem);
+      line-height: 1.04;
+      letter-spacing: -0.065em;
+    }
+
+    .hero h1 span {
+      color: var(--highlight);
+    }
+
+    .hero-copy {
+      max-width: 690px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .button-secondary:hover {
+      border-color: var(--highlight);
+    }
+
+    .hero-note {
+      margin-top: 22px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+
+    /* Philosophy */
+
+    .philosophy {
+      background: var(--surface);
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .principle {
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.48);
+    }
+
+    .principle-number {
+      color: var(--highlight);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .principle h3 {
+      margin: 14px 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Platform */
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .platform-card {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+
+    .platform-card h3 {
+      margin: 12px 0 10px;
+      font-size: 1.25rem;
+    }
+
+    .platform-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .platform-card .eyebrow {
+      font-size: 0.7rem;
+    }
+
+    /* Knowledge and engineering */
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .split-layout h2 {
+      margin: 12px 0 18px;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .split-layout p {
+      color: var(--muted);
+    }
+
+    .standards-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .standard {
+      padding: 16px 18px;
+      border-left: 2px solid var(--accent);
+      background: rgba(30, 41, 59, 0.55);
+    }
+
+    .standard strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.94rem;
+    }
+
+    .standard span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .engineering {
+      background: var(--surface);
+    }
+
+    .engineering-panel {
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+
+    .engineering-panel h3 {
+      margin-top: 0;
+    }
+
+    .engineering-panel p {
+      color: var(--muted);
+    }
+
+    .engineering-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--highlight);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+
+    /* Closing section and footer */
+
+    .closing {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .closing-content {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .closing h2 {
+      margin: 14px 0;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+    }
+
+    .closing p {
+      margin-bottom: 28px;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-brand {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .navigation {
+        min-height: 68px;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .nav-cta {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 9px 12px;
+        font-size: 0.8rem;
+      }
+
+      .hero {
+        padding: 88px 0;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .principles,
+      .platform-grid,
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .split-layout {
+        gap: 34px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .brand {
+        font-size: 0.84rem;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container navigation">
+      <a class="brand" href="#home" aria-label="The Cultivator's Ledger home">
+        <span class="brand-mark" aria-hidden="true">CL</span>
+        <span>The Cultivator's Ledger</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#platform">CultivationOS</a>
+        <a href="#knowledge">Knowledge</a>
+        <a href="#engineering">Engineering</a>
+      </nav>
+
+      <a class="nav-cta" href="#early-access">Get Involved</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <span class="eyebrow">Measurement · Understanding · Improvement</span>
+
+        <h1>
+          Cultivation,<br>
+          <span>understood through data.</span>
+        </h1>
+
+        <p class="hero-copy">
+          Better cultivation starts with understanding what is happening,
+          why it matters, and what to do next. We bring together intelligent
+          cultivation management, practical engineering, and evidence-based
+          knowledge to help growers make more informed decisions.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button-primary" href="#platform">Explore CultivationOS</a>
+          <a class="button-secondary" href="#knowledge">Explore Our Approach</a>
+        </div>
+
+        <p class="hero-note">
+          Built around evidence, measurement, and continuous improvement.
+        </p>
+      </div>
+    </section>
+
+    <section class="section philosophy">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Our Philosophy</span>
+          <h2>Good decisions begin with better understanding.</h2>
+          <p>
+            Cultivation is a system of interacting variables. Data alone
+            is not enough. It must be measured carefully, interpreted in
+            context, and translated into decisions that can be evaluated.
+          </p>
+        </div>
+
+        <div class="principles">
+          <article class="principle">
+            <span class="principle-number">01 / OBSERVE</span>
+            <h3>Measure what matters.</h3>
+            <p>
+              Establish reliable observations and understand where the
+              information comes from, when it was recorded, and what
+              limitations it carries.
+            </p>
+          </article>
+
+          <article class="principle">
+            <span class="principle-number">02 / INTERPRET</span>
+            <h3>Understand the system.</h3>
+            <p>
+              Put measurements into context. Look for relationships,
+              recognize uncertainty, and distinguish evidence from
+              assumption.
+            </p>
+          </article>
+
+          <article class="principle">
+            <span class="principle-number">03 / IMPROVE</span>
+            <h3>Learn from outcomes.</h3>
+            <p>
+              Make informed adjustments, evaluate the results, and use
+              what you learn to improve future decisions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="platform">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">OUR SOFTWARE</span>
+          <h2>Meet CultivationOS.</h2>
+          <p>
+            CultivationOS is being developed as a cultivation
+            intelligence platform: a structured way to bring observations,
+            operational history, and decision support together.
+          </p>
+        </div>
+
+        <div class="platform-grid">
+          <article class="platform-card">
+            <span class="eyebrow">01 / Operational Intelligence</span>
+            <h3>See what is happening.</h3>
+            <p>
+              Bring cultivation records and measurements into a more
+              coherent operational picture. Understand changes over time
+              instead of relying on disconnected notes and spreadsheets.
+            </p>
+          </article>
+
+          <article class="platform-card">
+            <span class="eyebrow">02 / Decision Support</span>
+            <h3>Understand what matters.</h3>
+            <p>
+              Turn observations into useful context. Identify conditions
+              worth attention, understand the basis for recommendations,
+              and recognize when information is incomplete.
+            </p>
+          </article>
+
+          <article class="platform-card">
+            <span class="eyebrow">03 / Measurement & History</span>
+            <h3>Keep a reliable record.</h3>
+            <p>
+              Preserve the context behind measurements and operational
+              changes. Reliable decisions depend on knowing what was
+              observed, what changed, and when it happened.
+            </p>
+          </article>
+
+          <article class="platform-card">
+            <span class="eyebrow">04 / Continuous Improvement</span>
+            <h3>Learn from the results.</h3>
+            <p>
+              Compare expectations with outcomes. Build a better
+              understanding of the system through consistent observation
+              and deliberate evaluation.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="knowledge">
+      <div class="container split-layout">
+        <div>
+          <span class="eyebrow">Knowledge & Research</span>
+          <h2>Useful knowledge should stand up to scrutiny.</h2>
+          <p>
+            Cultivation education is crowded with conflicting advice,
+            incomplete explanations, and claims that are difficult to
+            reproduce. We believe growers deserve better.
+          </p>
+          <p>
+            Our goal is to develop practical technical resources that
+            explain not only what to do, but why it works, where the
+            evidence comes from, and when the guidance may not apply.
+          </p>
+        </div>
+
+        <div>
+          <div class="standards-list">
+            <div class="standard">
+              <strong>Evidence</strong>
+              <span>What established research and reliable sources support.</span>
+            </div>
+
+            <div class="standard">
+              <strong>Testing</strong>
+              <span>What has been measured or experimentally evaluated.</span>
+            </div>
+
+            <div class="standard">
+              <strong>Interpretation</strong>
+              <span>What the available information suggests, and why.</span>
+            </div>
+
+            <div class="standard">
+              <strong>Limitations</strong>
+              <span>What remains uncertain, context-dependent, or unverified.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section engineering" id="engineering">
+      <div class="container split-layout">
+        <div>
+          <span class="eyebrow">Engineering & Experimentation</span>
+          <h2>Understand the tools behind the process.</h2>
+          <p>
+            Better cultivation systems are built through practical
+            experimentation. Sensors, instrumentation, hardware,
+            software, and controlled testing can help make complex
+            processes easier to observe and understand.
+          </p>
+          <p>
+            We are interested in the intersection of horticulture,
+            engineering, and applied science—not technology for its
+            own sake, but tools that solve real problems.
+          </p>
+        </div>
+
+        <div class="engineering-panel">
+          <h3>Practical knowledge. Reproducible methods.</h3>
+          <p>
+            The technical side of cultivation deserves the same care
+            as the biological side. Our broader work will explore
+            measurement systems, useful hardware, data collection,
+            and practical experiments.
+          </p>
+
+          <div class="engineering-tags">
+            <span class="tag">Instrumentation</span>
+            <span class="tag">Sensors</span>
+            <span class="tag">Data Systems</span>
+            <span class="tag">Experimentation</span>
+            <span class="tag">Horticulture</span>
+            <span class="tag">CEA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="early-access">
+      <div class="container closing-content">
+        <span class="eyebrow">Be Part of the Process</span>
+        <h2>Better understanding leads to better decisions.</h2>
+        <p>
+          The Cultivator's Ledger is developing CultivationOS with a focus
+          on practical usefulness, reliable information, and thoughtful
+          development. Follow the work as the platform and knowledge
+          resources take shape.
+        </p>
+
+        <a class="button-primary"
+           href="mailto:info@cultivatorsledger.com?subject=CultivationOS%20Early%20Access">
+          Contact Us About Early Access
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <div class="footer-brand">The Cultivator's Ledger</div>
+        <div>Cultivation, understood through data.</div>
+      </div>
+
+      <div>
+        © 2026 The Cultivator's Ledger. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
