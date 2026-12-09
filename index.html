@@ -1,11 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="The Cultivator's Ledger brings together cultivation intelligence, practical engineering, and evidence-based education to help growers understand and improve their systems.">
+  <meta name="description"
+    content="The Cultivator's Ledger is building a cultivation application for recording observations and measurements. The application is in early alpha.">
 
   <meta name="theme-color" content="#0F172A">
 
@@ -22,9 +23,10 @@
       --text: #F1F5F9;
       --muted: #94A3B8;
       --mono: "SFMono-Regular", Consolas, monospace;
-      --sans: Inter, -apple-system, BlinkMacSystemFont,
-              "Segoe UI", sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
       --width: 1120px;
+      --header-height: 76px;
     }
 
     * {
@@ -33,7 +35,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: calc(var(--header-height) + 16px);
     }
 
     body {
@@ -53,6 +55,23 @@
     a:focus-visible {
       outline: 2px solid var(--highlight);
       outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -48px;
+      z-index: 20;
+      padding: 9px 14px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #052E24;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      top: 12px;
     }
 
     .container {
@@ -291,6 +310,36 @@
       font-size: 0.7rem;
     }
 
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status {
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .contact-address {
+      margin: 16px 0 0;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .contact-address a {
+      color: var(--highlight);
+    }
+
     /* Knowledge and engineering */
 
     .split-layout {
@@ -412,15 +461,20 @@
       font-weight: 700;
     }
 
+    .site-footer a:hover {
+      color: var(--highlight);
+    }
+
     @media (max-width: 760px) {
-      .navigation {
-        min-height: 68px;
-        justify-content: space-between;
-        gap: 12px;
+      :root {
+        --header-height: 110px;
       }
 
-      .nav-links {
-        display: none;
+      .navigation {
+        min-height: 0;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding-block: 10px;
       }
 
       .brand {
@@ -432,6 +486,26 @@
         white-space: nowrap;
         padding: 9px 12px;
         font-size: 0.8rem;
+      }
+
+      .nav-links {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        font-size: 0.82rem;
+      }
+
+      .nav-links a {
+        padding-block: 4px;
+      }
+
+      .contact-address a,
+      .site-footer a {
+        display: inline-block;
+        padding-block: 6px;
       }
 
       .hero {
@@ -488,6 +562,8 @@
 
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="container navigation">
       <a class="brand" href="#home" aria-label="The Cultivator's Ledger home">
@@ -496,16 +572,16 @@
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#platform">CultivationOS</a>
+        <a href="#platform">Application</a>
         <a href="#knowledge">Knowledge</a>
         <a href="#engineering">Engineering</a>
       </nav>
 
-      <a class="nav-cta" href="#early-access">Get Involved</a>
+      <a class="nav-cta" href="#early-access">Contact</a>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <section class="hero" id="home">
       <div class="container hero-content">
@@ -518,18 +594,19 @@
 
         <p class="hero-copy">
           Better cultivation starts with understanding what is happening,
-          why it matters, and what to do next. We bring together intelligent
-          cultivation management, practical engineering, and evidence-based
-          knowledge to help growers make more informed decisions.
+          why it matters, and what to do next. The Cultivator's Ledger is
+          building an application for recording observations and
+          measurements, and — over time — technical writing that is honest
+          about what the evidence supports and where it is uncertain.
         </p>
 
         <div class="hero-actions">
-          <a class="button-primary" href="#platform">Explore CultivationOS</a>
-          <a class="button-secondary" href="#knowledge">Explore Our Approach</a>
+          <a class="button-primary" href="#platform">See what is being built</a>
+          <a class="button-secondary" href="#knowledge">Read our approach</a>
         </div>
 
         <p class="hero-note">
-          Built around evidence, measurement, and continuous improvement.
+          The application is in early alpha and features are still being completed.
         </p>
       </div>
     </section>
@@ -582,53 +659,67 @@
     <section class="section" id="platform">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">OUR SOFTWARE</span>
-          <h2>Meet CultivationOS.</h2>
+          <span class="eyebrow">The Application</span>
+          <h2>One place for records and measurements.</h2>
           <p>
-            CultivationOS is being developed as a cultivation
-            intelligence platform: a structured way to bring observations,
-            operational history, and decision support together.
+            The Cultivator's Ledger application is in early development.
+            It is being built as a structured place for observations,
+            measurements, and operational history. Not everything described
+            below exists yet; the status labels reflect what does.
           </p>
         </div>
 
         <div class="platform-grid">
           <article class="platform-card">
-            <span class="eyebrow">01 / Operational Intelligence</span>
+            <div class="card-meta">
+              <span class="eyebrow">01 / Records &amp; measurement</span>
+              <span class="status">In alpha</span>
+            </div>
             <h3>See what is happening.</h3>
             <p>
-              Bring cultivation records and measurements into a more
-              coherent operational picture. Understand changes over time
-              instead of relying on disconnected notes and spreadsheets.
+              The application brings cultivation records and sensor readings into the same system. ESP32 readings are
+              associated with their respective plant records, creating a foundation for following measurements over
+              time.
             </p>
           </article>
 
           <article class="platform-card">
-            <span class="eyebrow">02 / Decision Support</span>
-            <h3>Understand what matters.</h3>
+            <div class="card-meta">
+              <span class="eyebrow">02 / Decision support</span>
+              <span class="status">In development</span>
+            </div>
+            <h3>Know what deserves attention.</h3>
             <p>
-              Turn observations into useful context. Identify conditions
-              worth attention, understand the basis for recommendations,
-              and recognize when information is incomplete.
+              The aim is to show observations in context: which conditions
+              may matter, what any suggestion is based on, and when the
+              available information is incomplete. Interpretation is not
+              automated yet; that judgment is currently the grower's.
             </p>
           </article>
 
           <article class="platform-card">
-            <span class="eyebrow">03 / Measurement & History</span>
+            <div class="card-meta">
+              <span class="eyebrow">03 / History</span>
+              <span class="status">In development</span>
+            </div>
             <h3>Keep a reliable record.</h3>
             <p>
-              Preserve the context behind measurements and operational
-              changes. Reliable decisions depend on knowing what was
-              observed, what changed, and when it happened.
+              The application is being built to preserve the context behind measurements and operational changes. Field
+              Capacity history is one part of that work, with broader historical coverage still being developed.
             </p>
           </article>
 
           <article class="platform-card">
-            <span class="eyebrow">04 / Continuous Improvement</span>
+            <div class="card-meta">
+              <span class="eyebrow">04 / Improvement</span>
+              <span class="status">Planned</span>
+            </div>
             <h3>Learn from the results.</h3>
             <p>
-              Compare expectations with outcomes. Build a better
-              understanding of the system through consistent observation
-              and deliberate evaluation.
+              Over time, a reliable history makes it possible to compare
+              what was expected with what actually happened. Comparing
+              outcomes across cycles is a direction for the application,
+              not a current feature.
             </p>
           </article>
         </div>
@@ -638,7 +729,7 @@
     <section class="section" id="knowledge">
       <div class="container split-layout">
         <div>
-          <span class="eyebrow">Knowledge & Research</span>
+          <span class="eyebrow">Knowledge &amp; research</span>
           <h2>Useful knowledge should stand up to scrutiny.</h2>
           <p>
             Cultivation education is crowded with conflicting advice,
@@ -649,6 +740,8 @@
             Our goal is to develop practical technical resources that
             explain not only what to do, but why it works, where the
             evidence comes from, and when the guidance may not apply.
+            No reference library has been published yet. Until it is,
+            these are the standards that material will have to meet.
           </p>
         </div>
 
@@ -681,7 +774,7 @@
     <section class="section engineering" id="engineering">
       <div class="container split-layout">
         <div>
-          <span class="eyebrow">Engineering & Experimentation</span>
+          <span class="eyebrow">Engineering &amp; experimentation</span>
           <h2>Understand the tools behind the process.</h2>
           <p>
             Better cultivation systems are built through practical
@@ -692,7 +785,8 @@
           <p>
             We are interested in the intersection of horticulture,
             engineering, and applied science—not technology for its
-            own sake, but tools that solve real problems.
+            own sake, but tools that solve real problems. No engineering
+            projects have been published yet.
           </p>
         </div>
 
@@ -700,7 +794,7 @@
           <h3>Practical knowledge. Reproducible methods.</h3>
           <p>
             The technical side of cultivation deserves the same care
-            as the biological side. Our broader work will explore
+            as the biological side. Future work may explore
             measurement systems, useful hardware, data collection,
             and practical experiments.
           </p>
@@ -719,19 +813,22 @@
 
     <section class="closing" id="early-access">
       <div class="container closing-content">
-        <span class="eyebrow">Be Part of the Process</span>
+        <span class="eyebrow">Current status</span>
         <h2>Better understanding leads to better decisions.</h2>
         <p>
-          The Cultivator's Ledger is developing CultivationOS with a focus
-          on practical usefulness, reliable information, and thoughtful
-          development. Follow the work as the platform and knowledge
-          resources take shape.
+          The application is in early alpha. It is being developed with a
+          focus on practical usefulness, reliable information, and
+          thoughtful development. For questions, corrections, or
+          early-access enquiries, email:
         </p>
 
-        <a class="button-primary"
-           href="mailto:info@cultivatorsledger.com?subject=CultivationOS%20Early%20Access">
-          Contact Us About Early Access
+        <a class="button-primary" href="mailto:info@cultivatorsledger.com?subject=Early%20access%20enquiry">
+          Email us
         </a>
+
+        <p class="contact-address">
+          <a href="mailto:info@cultivatorsledger.com">info@cultivatorsledger.com</a>
+        </p>
       </div>
     </section>
 
@@ -745,10 +842,14 @@
       </div>
 
       <div>
-        © 2026 The Cultivator's Ledger. All rights reserved.
+        <div>
+          <a href="mailto:info@cultivatorsledger.com">info@cultivatorsledger.com</a>
+        </div>
+        <div>© 2026 The Cultivator's Ledger. All rights reserved.</div>
       </div>
     </div>
   </footer>
 
 </body>
+
 </html>

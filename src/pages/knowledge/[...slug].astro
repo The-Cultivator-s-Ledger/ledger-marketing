@@ -1,0 +1,237 @@
+
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("published");
+
+  return articles.map((article) => ({
+    params: {
+      slug: article.id.replace(/\.md$/, ""),
+    },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+
+<BaseLayout
+  title={`${article.data.title} | The Cultivator's Ledger`}
+  description={article.data.description}
+>
+  <main id="main" class="article-shell">
+    <div class="article-container">
+      <a class="article-back" href="/#knowledge">
+        ← Back to The Cultivator's Ledger
+      </a>
+
+      <header class="article-header">
+        <span class="eyebrow">Knowledge &amp; Research / Deep Dive</span>
+        <h1>{article.data.title}</h1>
+        <p class="article-deck">{article.data.description}</p>
+        <div class="article-meta">
+          <span>Deep dive</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={article.data.pubDate.toISOString()}>
+            {article.data.pubDate.toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
+          </time>
+        </div>
+      </header>
+
+      <article class="article-prose">
+        <Content />
+      </article>
+
+      <footer class="article-end">
+        <a href="/#knowledge">← Return to the knowledge section</a>
+      </footer>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .article-shell {
+    padding: 52px 0 100px;
+  }
+
+  .article-container {
+    width: min(800px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .article-back,
+  .article-end a {
+    color: var(--highlight);
+    font-size: 0.88rem;
+  }
+
+  .article-header {
+    padding: 64px 0 42px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .article-header h1 {
+    margin: 18px 0;
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+  }
+
+  .article-deck {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 1.12rem;
+    line-height: 1.7;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .article-prose {
+    padding-top: 38px;
+    font-size: 1.02rem;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+  }
+
+  .article-prose :global(h1:first-child) {
+    display: none;
+  }
+
+  .article-prose :global(h2) {
+    margin: 3.2em 0 0.8em;
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(1.55rem, 3vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .article-prose :global(h3) {
+    margin: 2.2em 0 0.6em;
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+
+  .article-prose :global(p) {
+    margin: 1.1em 0;
+  }
+
+  .article-prose :global(a) {
+    color: var(--highlight);
+    text-decoration: underline;
+    text-decoration-color: rgba(52, 211, 153, 0.4);
+    text-underline-offset: 3px;
+  }
+
+  .article-prose :global(ul),
+  .article-prose :global(ol) {
+    padding-left: 1.5em;
+  }
+
+  .article-prose :global(li) {
+    margin: 0.4em 0;
+    padding-left: 0.2em;
+  }
+
+  .article-prose :global(blockquote) {
+    margin: 2em 0;
+    padding: 0.5em 1.4em;
+    border-left: 3px solid var(--accent);
+    background: rgba(30, 41, 59, 0.55);
+    color: var(--muted);
+  }
+
+  .article-prose :global(hr) {
+    margin: 3em 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .article-prose :global(table) {
+    display: block;
+    width: 100%;
+    margin: 1.8em 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .article-prose :global(th),
+  .article-prose :global(td) {
+    min-width: 100px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .article-prose :global(th) {
+    background: var(--panel);
+    color: var(--highlight);
+  }
+
+  .article-prose :global(td) {
+    color: var(--muted);
+  }
+
+  .article-prose :global(.katex-display) {
+    max-width: 100%;
+    margin: 1.8em 0;
+    padding: 16px 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.42);
+  }
+
+  .article-prose :global(code) {
+    font-family: var(--mono);
+    font-size: 0.88em;
+  }
+
+  .article-end {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .article-shell {
+      padding-top: 32px;
+    }
+
+    .article-container {
+      width: calc(100% - 32px);
+    }
+
+    .article-header {
+      padding-top: 44px;
+    }
+
+    .article-prose {
+      font-size: 0.97rem;
+    }
+
+    .article-prose :global(th),
+    .article-prose :global(td) {
+      padding: 9px 11px;
+    }
+  }
+</style>

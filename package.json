@@ -1,0 +1,31 @@
+{
+  "name": "ledger-marketing",
+  "version": "1.0.0",
+  "description": "The working repository for The Cultivator's Ledger public website and its publishing and knowledge-development system.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/The-Cultivator-s-Ledger/ledger-marketing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/The-Cultivator-s-Ledger/ledger-marketing/issues"
+  },
+  "homepage": "https://github.com/The-Cultivator-s-Ledger/ledger-marketing#readme",
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "astro": "^7.4.14",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "typescript": "^6.0.3"
+  },
+  "private": true
+}
